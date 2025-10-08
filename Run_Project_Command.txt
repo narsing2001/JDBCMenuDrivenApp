@@ -1,0 +1,49 @@
+Steps to run a Maven project in cmd:
+
+Open Command Prompt:
+
+Press Win + R, type cmd, and hit Enter.
+
+Navigate to your project directory:
+Use the cd command to go to the folder where your Maven project is located (where pom.xml is).
+
+cd path\to\your\maven-project
+
+
+Build the project:
+Run the following Maven command to compile and package your project:
+
+mvn clean install
+
+
+clean cleans old files.
+
+install compiles, tests, and packages the project, and installs it in the local Maven repository.
+
+Run the project:
+
+If it's a simple Java application, use the exec:java plugin:
+
+mvn exec:java -Dexec.mainClass="com.yourpackage.App"
+
+
+Replace com.yourpackage.MainClass with your actual main class fully qualified name.
+
+Alternatively, if your project creates a jar with a manifest specifying the main class, run the jar directly:
+
+java -jar target/yourproject.jar
+
+
+Replace yourproject.jar with the actual jar filename generated in the target folder.
+
+Summary commands:
+cd path\to\project
+mvn clean install
+mvn exec:java -Dexec.mainClass="com.yourpackage.MainClass"
+
+
+Or:
+
+cd path\to\project
+mvn clean package
+java -jar target/yourproject.jar
